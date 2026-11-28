@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Playfair_Display, Outfit, Great_Vibes } from "next/font/google";
 import { getSiteUrl } from "@/lib/site";
 import { loadCatalogServices } from "@/lib/catalog";
@@ -100,6 +101,7 @@ export default function RootLayout({
             </CartProvider>
           </CatalogProvider>
         </div>
+        <Analytics />
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Service } from "../data/services";
 import { socialLinks } from "@/lib/social";
 import ProductCard from "./ProductCard";
-import PriceNote from "./PriceNote";
+import PriceSummary from "./PriceSummary";
 
 type ProductsSectionProps = { services: Service[] };
 
@@ -25,7 +25,7 @@ export default function ProductsSection({ services }: ProductsSectionProps) {
           </p>
         </div>
 
-        <div className="products-editorial__grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 md:gap-x-6 md:gap-y-10">
+        <div className="products-editorial__grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-x-6 md:gap-y-10">
           {services.length === 0 ? (
             <p className="col-span-full text-center text-sm text-[var(--foreground)]/70">
               Pronto encontrarás aquí nuestros servicios.
@@ -46,18 +46,15 @@ export default function ProductsSection({ services }: ProductsSectionProps) {
           </Link>
         </div>
         <div className="mt-8 flex flex-col items-center gap-3 text-center" data-reveal>
-          <PriceNote className="max-w-xl" />
-          <p className="text-xs text-[#81736d]">
-            Las imágenes de arriba son de referencia.{" "}
-            <a
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 transition-colors hover:text-[var(--accent-rose-deep)]"
-            >
-              Mira trabajos reales en Instagram ↗
-            </a>
-          </p>
+          <PriceSummary services={services} className="max-w-xl" />
+          <a
+            href={socialLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-[#81736d] underline underline-offset-4 transition-colors hover:text-[var(--accent-rose-deep)]"
+          >
+            Mira más trabajos en Instagram ↗
+          </a>
         </div>
       </div>
     </section>

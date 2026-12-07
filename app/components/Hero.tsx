@@ -23,8 +23,8 @@ export default function Hero() {
           </div>
           <div className="hero-editorial__notes" aria-label="Especialidades del estudio">
             <span>01 / Novias</span>
-            <span>02 / Eventos</span>
-            <span>03 / Editorial</span>
+            <span>02 / Quinceañeras</span>
+            <span>03 / Eventos</span>
           </div>
         </div>
       </div>

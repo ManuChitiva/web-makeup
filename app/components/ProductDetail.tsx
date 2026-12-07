@@ -6,6 +6,7 @@ import type { Service } from "../data/services";
 import { useCart } from "../context/CartContext";
 import { whatsappUrlWithText, socialLinks } from "@/lib/social";
 import PriceNote from "./PriceNote";
+import PriceTable from "./PriceTable";
 
 export default function ProductDetail({ service }: { service: Service }) {
   const { addItem, hasItem } = useCart();
@@ -29,7 +30,11 @@ export default function ProductDetail({ service }: { service: Service }) {
           <p className="eyebrow"><span /> {service.category.toUpperCase()}</p>
           <h1 className="display-title mt-5">{service.name}</h1>
           <p className="mt-7 max-w-lg text-base leading-8 text-[#6f625d]">{service.description}</p>
-          <PriceNote className="mt-5 max-w-lg" />
+          {service.prices?.length ? (
+            <PriceTable prices={service.prices} />
+          ) : (
+            <PriceNote className="mt-5 max-w-lg" note={service.priceNote} />
+          )}
           <p className="mt-3 text-sm text-[#81736d]">Estudio en Villavicencio, Meta.</p>
           <p className="mt-3 text-xs text-[#81736d]">{service.imageCaption ?? "Fotografía de referencia."}</p>
           <div className="mt-9 flex flex-wrap gap-3">

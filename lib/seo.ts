@@ -17,7 +17,7 @@ export function businessJsonLd() {
     "@id": businessId,
     name: "Camila Palacios Makeup Studio",
     url: `${origin}/`,
-    description: "Estudio de maquillaje profesional para eventos, novias, fotografía y clases en Villavicencio, Meta.",
+    description: "Estudio de maquillaje y peinado para novias, quinceañeras, eventos, fotografía y clases en Villavicencio, Meta.",
     image: `${origin}/hero-camila-portrait.png`,
     telephone: "+573205489374",
     email: "camilapalaciosmakeup@gmail.com",
@@ -57,6 +57,18 @@ export function serviceJsonLd(service: Service) {
     url: `${origin}/servicios/${service.id}`,
     provider: { "@id": businessId },
     areaServed: { "@type": "City", name: "Villavicencio" },
+    ...(service.prices?.length
+      ? {
+          offers: service.prices.map((price) => ({
+            "@type": "Offer",
+            name: price.label,
+            price: price.amount,
+            priceCurrency: "COP",
+            availability: "https://schema.org/InStock",
+            url: `${origin}/servicios/${service.id}`,
+          })),
+        }
+      : {}),
   };
 }
 

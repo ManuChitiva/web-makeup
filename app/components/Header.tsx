@@ -7,6 +7,7 @@ import { useCart } from "../context/CartContext";
 
 const navLinks = [
   { href: "/servicios", label: "Servicios" },
+  { href: "/#trabajos", label: "Trabajos" },
   { href: "/#estudio", label: "El estudio" },
   { href: "/#reservas", label: "Reservas" },
   { href: "/#contacto", label: "Contacto" },

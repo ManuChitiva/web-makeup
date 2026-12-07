@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "../data/services";
 import { useCart } from "../context/CartContext";
+import { formatCOP } from "@/lib/format";
 
 export default function ProductCard({ service }: { service: Service }) {
   const { addItem, hasItem } = useCart();
@@ -27,7 +28,14 @@ export default function ProductCard({ service }: { service: Service }) {
         <Link href={`/servicios/${service.id}`} className="mt-2 font-serif text-xl text-[var(--foreground)] hover:text-[var(--accent-rose-deep)]">
           {service.name}
         </Link>
-        <p className="mt-3 mb-5 line-clamp-3 text-sm leading-6 text-[#756963]">{service.description}</p>
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#756963]">{service.description}</p>
+        <p className="mb-5 mt-3 text-sm text-[#756963]">
+          {service.priceFrom ? (
+            <>Desde <span className="font-semibold text-[var(--accent-rose-deep)]">{formatCOP(service.priceFrom)}</span></>
+          ) : (
+            <span className="text-xs text-[#9a8a83]">Valor a consultar</span>
+          )}
+        </p>
         <div className="mt-auto flex flex-col gap-3">
           <Link href={`/servicios/${service.id}`} className="button-primary w-full justify-center">
             Ver servicio <span aria-hidden>↗</span>

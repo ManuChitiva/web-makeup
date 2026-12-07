@@ -4,6 +4,7 @@ import LogoText from "./LogoText";
 const links = [
   { href: "/#inicio", label: "Inicio" },
   { href: "/servicios", label: "Servicios" },
+  { href: "/#trabajos", label: "Trabajos" },
   { href: "/#estudio", label: "El estudio" },
   { href: "/#reservas", label: "Reservas" },
 ] as const;

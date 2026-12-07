@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Service } from "../data/services";
 import ProductCard from "./ProductCard";
-import PriceNote from "./PriceNote";
+import PriceSummary from "./PriceSummary";
 
 function normalize(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -31,14 +31,11 @@ export default function ProductCatalog({ services }: { services: Service[] }) {
       </label>
       <p className="mt-6 text-sm text-[#81736d]">{filtered.length} servicio{filtered.length === 1 ? "" : "s"}</p>
       {filtered.length ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((service) => <ProductCard key={service.id} service={service} />)}
         </div>
       ) : <p className="py-16 text-center text-[#81736d]">No encontramos servicios que coincidan con tu búsqueda.</p>}
-      <div className="mt-10 flex flex-col items-center gap-2 text-center">
-        <PriceNote />
-        <p className="text-xs text-[#81736d]">Fotografías de referencia.</p>
-      </div>
+      <PriceSummary services={services} className="mt-10 max-w-2xl" />
     </div>
   );
 }

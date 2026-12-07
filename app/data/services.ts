@@ -45,8 +45,9 @@ export const CATALOG_SERVICES: Service[] = [
     ],
     seoTitle: "Maquillaje para novias en Villavicencio, Meta",
     seoDescription: "Maquillaje y peinado para novias en Villavicencio, Meta desde $400.000. Paquetes con maquillaje blindado y prueba de novia. Consulta disponibilidad.",
-    imageUrl: "/services/novias.jpg",
-    imageAlt: "Maquilladora preparando a una novia antes de la ceremonia",
+    imageUrl: "/portfolio/ojos-dorado.jpg",
+    imageAlt: "Detalle de maquillaje con sombra dorada para novia",
+    imageCaption: "Trabajo de Camila Palacios · detalle de maquillaje.",
     priceFrom: 400000,
     prices: [
       { label: "Maquillaje y peinado", detail: "El look del día de la boda.", amount: 400000 },

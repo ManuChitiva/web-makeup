@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import type { Service } from "../data/services";
+import { socialLinks } from "@/lib/social";
 import ProductCard from "./ProductCard";
+import PriceNote from "./PriceNote";
 
 type ProductsSectionProps = { services: Service[] };
 
@@ -43,7 +45,20 @@ export default function ProductsSection({ services }: ProductsSectionProps) {
             Ver todos los servicios <span aria-hidden>↗</span>
           </Link>
         </div>
-        <p className="mt-6 text-center text-xs text-[#81736d]">Fotografías de referencia de cada tipo de servicio.</p>
+        <div className="mt-8 flex flex-col items-center gap-3 text-center" data-reveal>
+          <PriceNote className="max-w-xl" />
+          <p className="text-xs text-[#81736d]">
+            Las imágenes de arriba son de referencia.{" "}
+            <a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-colors hover:text-[var(--accent-rose-deep)]"
+            >
+              Mira trabajos reales en Instagram ↗
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

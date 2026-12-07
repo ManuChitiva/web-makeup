@@ -9,6 +9,11 @@ export type Service = {
   seoDescription: string;
   imageUrl: string;
   imageAlt: string;
+  /**
+   * Pie de foto. Déjalo vacío mientras la imagen sea de referencia y cámbialo
+   * por "Trabajo de Camila Palacios" en cuanto subas una foto real del servicio.
+   */
+  imageCaption?: string;
 };
 
 export const CATALOG_SERVICES: Service[] = [

@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import BookingSection from "./components/BookingSection";
 import ProductsSection from "./components/ProductsSection";
+import PortfolioSection from "./components/PortfolioSection";
 import MakeupExpertGrid from "./components/MakeupExpertGrid";
 import Footer from "./components/Footer";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <ProductsSection services={services} />
+        <PortfolioSection />
         <MakeupExpertGrid />
         <BookingSection />
         <Footer />
